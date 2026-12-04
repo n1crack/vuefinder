@@ -32,7 +32,16 @@
 /* Custom list columns (`listColumns` prop): the grid template is set inline,
    so the fixed 12-column spans of the default layout must not apply. */
 .vuefinder__explorer__header--custom > * {
-  @apply col-auto min-w-0 overflow-hidden px-1 text-ellipsis whitespace-nowrap;
+  @apply col-auto flex min-w-0 items-center overflow-hidden p-1 leading-6 whitespace-nowrap;
+}
+
+/* Header cells are flex boxes, so alignment needs justify-content, not text-align. */
+.vuefinder__explorer__header--custom > .vuefinder__explorer__cell--center {
+  @apply justify-center;
+}
+
+.vuefinder__explorer__header--custom > .vuefinder__explorer__cell--right {
+  @apply justify-end;
 }
 
 .vuefinder__explorer__sort-button--static {
