@@ -161,7 +161,7 @@ function separateConfig(config: ConfigDefaults | Record<string, unknown>) {
  */
 function mergePersistenceConfig(
   defaults: Partial<PersistenceConfigState>,
-  current: PersistenceConfigState
+  current: Partial<PersistenceConfigState>
 ): PersistenceConfigState {
   const merged = { ...DEFAULT_PERSISTENCE_STATE, ...defaults, ...current };
   merged.theme = normalizeTheme(merged.theme);
@@ -194,10 +194,9 @@ export const createConfigStore = (
   // Separate persistent and non-persistent config
   const { persistenceConfig, nonPersistenceConfig } = separateConfig(initialConfig);
 
-  const mergedPersistenceConfig = mergePersistenceConfig(
-    persistenceConfig,
-    DEFAULT_PERSISTENCE_STATE
-  );
+  // Initial value used only when nothing is stored under `storeKey` yet;
+  // a stored state (persistentAtom) wins, as does it later in `init()`.
+  const mergedPersistenceConfig = mergePersistenceConfig(persistenceConfig, {});
 
   const mergedNonPersistenceConfig = mergeNonPersistenceConfig(
     nonPersistenceConfig,
