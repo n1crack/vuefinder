@@ -6,6 +6,12 @@ outline: deep
 
 The list view shows Name, Size and Date by default. Use the `listColumns` prop to pick which built-in columns are shown, add your own columns (for example the output of `ls -l`), and the `list-cell` slot to render cell content yourself.
 
+## Live Demo
+
+<ClientOnly>
+  <CustomListColumnsDemo />
+</ClientOnly>
+
 ## Adding columns
 
 Entries are `DirEntry` objects as returned by your driver. Any extra fields your backend sends are available on `item` at runtime.

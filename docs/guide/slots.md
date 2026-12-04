@@ -108,6 +108,29 @@ import PDFIcon from './PDFIcon.vue';
 
 If the condition doesn't match, the default icon will be shown automatically.
 
+### `list-cell` Slot
+
+Customize the cells of the list view columns configured with the [`listColumns`](../api-reference/props.md#listcolumns) prop (including the built-in `size` and `date` columns). The Name column is not affected.
+
+**Scoped Props:**
+
+- `item` - `DirEntry` - The file or folder entry
+- `column` - `string` - The column `key` (`'size'` and `'date'` for the built-in columns)
+- `value` - `string` - The formatted cell text
+
+```vue
+<template>
+  <vue-finder id="list-cell-example" :driver="driver" :list-columns="columns">
+    <template #list-cell="{ column, value }">
+      <strong v-if="column === 'owner' && value === 'root'">{{ value }}</strong>
+      <template v-else>{{ value }}</template>
+    </template>
+  </vue-finder>
+</template>
+```
+
+See the [Custom List Columns](../examples/custom-list-columns.md) example for a full setup.
+
 ### MenuBar Slots: `menubar-start`, `menu-items`, `menubar-end`
 
 Add content around the default menu bar, or replace it entirely.

@@ -14,6 +14,7 @@ import FeaturesDemo from './components/examples/FeaturesDemo.vue';
 import IndexedDBDemo from './components/examples/IndexedDBDemo.vue';
 import ContextMenuDemo from './components/examples/ContextMenuDemo.vue';
 import CustomIconsDemo from './components/examples/CustomIconsDemo.vue';
+import CustomListColumnsDemo from './components/examples/CustomListColumnsDemo.vue';
 import CustomDclickDemo from './components/examples/CustomDclickDemo.vue';
 import EventsDemo from './components/examples/EventsDemo.vue';
 import SelectionFilterDemo from './components/examples/SelectionFilterDemo.vue';
@@ -95,6 +96,7 @@ export default {
       app.component('IndexedDBDemo', IndexedDBDemo);
       app.component('ContextMenuDemo', ContextMenuDemo);
       app.component('CustomIconsDemo', CustomIconsDemo);
+      app.component('CustomListColumnsDemo', CustomListColumnsDemo);
       app.component('CustomDclickDemo', CustomDclickDemo);
       app.component('EventsDemo', EventsDemo);
       app.component('SelectionFilterDemo', SelectionFilterDemo);
