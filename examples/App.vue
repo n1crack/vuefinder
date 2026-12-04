@@ -11,6 +11,7 @@ import DefaultExample from './examples/DefaultExample.vue';
 import ExternalSelectExample from './examples/ExternalSelectExample.vue';
 import ContextmenuExample from './examples/ContextmenuExample.vue';
 import CustomIconsExample from './examples/CustomIconsExample.vue';
+import ListColumnsExample from './examples/ListColumnsExample.vue';
 import WindowExamplesExample from './examples/WindowExamplesExample.vue';
 import EventsDemoExample from './examples/EventsDemoExample.vue';
 import CustomDclickExample from './examples/CustomDclickExample.vue';
@@ -129,6 +130,7 @@ const examples = {
   externalSelect: 'External select example',
   contextmenu: 'Custom context menu example',
   customIcons: 'Custom Icons (Scoped Slot)',
+  listColumns: 'Custom List Columns (ArrayDriver)',
   windowExamples: 'Window Examples (Exit Menu Demo)',
   eventsDemo: 'Events Demo - All VueFinder Events',
   customDclick: 'Custom Double-Click Events Demo',
@@ -385,6 +387,13 @@ onUnmounted(() => {
       <CustomIconsExample
         v-if="example === 'customIcons'"
         :driver="driver"
+        :config="{ ...config, theme: currentTheme }"
+        :features="features"
+      />
+
+      <ListColumnsExample
+        v-if="example === 'listColumns'"
+        :driver="arrayDriver"
         :config="{ ...config, theme: currentTheme }"
         :features="features"
       />
