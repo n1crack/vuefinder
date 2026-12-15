@@ -3,6 +3,7 @@ import vue from '@vitejs/plugin-vue';
 import vueDevTools from 'vite-plugin-vue-devtools';
 import tailwindcss from '@tailwindcss/vite';
 import svgLoader from 'vite-svg-loader';
+import dts from 'unplugin-dts/vite';
 import { resolve } from 'node:path';
 import { cpSync } from 'node:fs';
 
@@ -14,6 +15,8 @@ export default defineConfig({
     vueDevTools(),
     tailwindcss(),
     svgLoader(),
+    // One bundled dist/vuefinder.d.ts that resolves under bundler and node16/nodenext (#268).
+    dts({ processor: 'vue', tsconfigPath: './tsconfig.app.json', entryRoot: 'src', cleanVueFileName: true, bundleTypes: true }),
     {
       name: 'copy-locales',
       apply: 'build',

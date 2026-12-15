@@ -1,5 +1,4 @@
 import VueFinder from './components/VueFinderProvider.vue';
-import VueFinderProvider from './components/VueFinderProvider.vue';
 import './assets/css/style.css';
 import { menuItems as contextMenuItems, ContextMenuIds } from './utils/contextmenu';
 import { type App } from 'vue';
@@ -36,7 +35,7 @@ export const VueFinderPlugin = {
 
 export default VueFinderPlugin;
 
-export { VueFinder, VueFinderProvider, contextMenuItems, ContextMenuIds };
+export { VueFinder, VueFinder as VueFinderProvider, contextMenuItems, ContextMenuIds };
 export { useVueFinder, useMenuItems, useBreadcrumbActions };
 
 export { RemoteDriver, ArrayDriver, IndexedDBDriver, BaseAdapter, parseBackendError };
