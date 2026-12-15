@@ -1,6 +1,6 @@
 {
   "name": "vuefinder",
-  "version": "4.9.0",
+  "version": "4.9.1",
   "description": "A sleek, developer-friendly file manager for Vue — organize, preview, and manage files with ease.",
   "type": "module",
   "engines": {
@@ -25,21 +25,19 @@
   "types": "./dist/types/index.d.ts",
   "scripts": {
     "dev": "vite",
-    "build": "run-s \"build-only {@}\" type-gen --",
+    "build": "vite build",
     "preview": "vite preview",
     "test:unit": "vitest",
     "prepare": "cypress install",
     "prepack": "npm run build",
     "test:e2e": "start-server-and-test preview http://localhost:4173 'cypress run --e2e'",
     "test:e2e:dev": "start-server-and-test 'vite dev --port 4173' http://localhost:4173 'cypress open --e2e'",
-    "build-only": "vite build",
     "type-check": "vue-tsc --noEmit -p tsconfig.app.json",
-    "type-gen": "vue-tsc -p tsconfig.app.json",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "docs:dev": "run-s build-only docs:serve",
+    "docs:dev": "run-s build docs:serve",
     "docs:serve": "vitepress dev docs",
     "docs:build": "npm run build && vitepress build docs",
     "docs:preview": "vitepress preview docs"
@@ -87,7 +85,10 @@
     "*.css"
   ],
   "overrides": {
-    "qs": "^6.16.0"
+    "qs": "^6.16.0",
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8",
+    "css-what": "^8.1.0"
   },
   "dependencies": {
     "@codemirror/lang-css": "^6.3.1",
@@ -117,6 +118,7 @@
     "vue-sonner": "^2.0.9"
   },
   "devDependencies": {
+    "@microsoft/api-extractor": "^7.61.0",
     "@tailwindcss/vite": "^4.1.13",
     "@tsconfig/node22": "^22.0.2",
     "@types/jsdom": "^30.0.0",
@@ -124,7 +126,7 @@
     "@vitejs/plugin-vue": "^6.0.1",
     "@vitejs/plugin-vue-jsx": "^5.1.1",
     "@vue/devtools-api": "^8.0.3",
-    "@vue/test-utils": "^2.4.6",
+    "@vue/test-utils": "^2.6.0",
     "@vue/tsconfig": "^0.9.1",
     "cypress": "^16.0.0",
     "jiti": "^2.5.1",
@@ -133,10 +135,10 @@
     "oxlint": "^1.78.0",
     "prettier": "^3.6.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "rollup-plugin-copy": "^3.5.0",
     "start-server-and-test": "^3.0.12",
     "tailwindcss": "^4.1.13",
     "typescript": "~5.9.0",
+    "unplugin-dts": "^1.1.2",
     "vite": "^8.2.1",
     "vite-plugin-vue-devtools": "^8.0.2",
     "vite-svg-loader": "^5.1.0",

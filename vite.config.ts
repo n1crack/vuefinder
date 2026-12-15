@@ -3,8 +3,9 @@ import vue from '@vitejs/plugin-vue';
 import vueDevTools from 'vite-plugin-vue-devtools';
 import tailwindcss from '@tailwindcss/vite';
 import svgLoader from 'vite-svg-loader';
-import copy from 'rollup-plugin-copy';
+import dts from 'unplugin-dts/vite';
 import { resolve } from 'node:path';
+import { cpSync } from 'node:fs';
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -14,12 +15,13 @@ export default defineConfig({
     vueDevTools(),
     tailwindcss(),
     svgLoader(),
-    copy({
-      targets: [
-        { src: 'src/locales/*', dest: 'dist/locales' },
-      ],
-      hook: 'writeBundle',
-    }),
+    // One bundled dist/vuefinder.d.ts that resolves under bundler and node16/nodenext (#268).
+    dts({ processor: 'vue', tsconfigPath: './tsconfig.app.json', entryRoot: 'src', cleanVueFileName: true, bundleTypes: true }),
+    {
+      name: 'copy-locales',
+      apply: 'build',
+      writeBundle: () => cpSync('src/locales', 'dist/locales', { recursive: true }),
+    },
   ],
   resolve: {
     // alias: {
