@@ -93,6 +93,10 @@ export class AdapterManager {
             refetchOnWindowFocus: config.refetchOnWindowFocus ?? false,
             staleTime: config.staleTime ?? 5 * 60 * 1000,
             retry: config.retry ?? 2,
+            // This client is never mount()ed, so a query paused by TanStack's
+            // global onlineManager would never resume. Drivers own their network
+            // handling (ArrayDriver needs none), so never pause. See #279.
+            networkMode: 'always',
           },
           mutations: {
             retry: config.retry ?? 1,
