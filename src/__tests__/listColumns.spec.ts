@@ -174,6 +174,7 @@ describe('list column components', () => {
     align: 'right',
   };
   const plain: ListColumnDef = { key: 'mode', label: 'Mode', value: (i) => (i as any).mode };
+  const GRID = /grid-template-columns: minmax\(0(px)?, 1fr\) 6rem 100px 8rem/;
 
   it('header keeps the default Name / Size / Date layout without listColumns', () => {
     const { global } = setup(undefined);
@@ -185,7 +186,8 @@ describe('list column components', () => {
   it('header renders the configured columns with translated labels', () => {
     const { global } = setup(['size', owner, plain]);
     const wrapper = mount(ExplorerHeader, { global });
-    expect(wrapper.attributes('style')).toContain('grid-template-columns: minmax(0, 1fr) 6rem 100px 8rem');
+    // jsdom >= 31 serializes `minmax(0, 1fr)` as `minmax(0px, 1fr)`
+    expect(wrapper.attributes('style')).toMatch(GRID);
     expect(wrapper.text()).toMatch(/Name\s*Size\s*Besitzer\s*Mode/);
     expect(wrapper.text()).not.toContain('Date');
   });
@@ -214,9 +216,7 @@ describe('list column components', () => {
   it('row renders one cell per configured column', () => {
     const { global } = setup(['size', owner, plain]);
     const wrapper = mountItem(global);
-    expect(wrapper.find('.vuefinder__explorer__item-list-content').attributes('style')).toContain(
-      'grid-template-columns: minmax(0, 1fr) 6rem 100px 8rem'
-    );
+    expect(wrapper.find('.vuefinder__explorer__item-list-content').attributes('style')).toMatch(GRID);
     const cells = wrapper.findAll('.vuefinder__explorer__item-cell');
     expect(cells.map((c) => c.attributes('data-column'))).toEqual(['size', 'owner', 'mode']);
     expect(cells.map((c) => c.text())).toEqual(['12 B', 'root', '0']);
