@@ -63,7 +63,7 @@ export default {
   "I'm sure delete it, This action cannot be undone.":
     'Ik bevestig dat ik dit wil verwijderen. Deze actie kan niet ongedaan worden gemaakt.',
   'Search results for': 'Zoekresultaten voor',
-  '%s item(s) selected.': '%s item(s) geselecteerd.',
+  '%s item(s) selected.': { one: '%s item geselecteerd.', other: '%s items geselecteerd.' },
   '%s is renamed.': '%s is hernoemd.',
   'This is a readonly storage.': 'Dit is een alleen-lezen opslag.',
   '%s is created.': '%s is aangemaakt.',
@@ -131,7 +131,7 @@ export default {
   'Tree View': 'Boomweergave',
   'Show Thumbnails': 'Miniaturen tonen',
   'Full Screen': 'Volledig scherm',
-  items: 'items',
+  '%s items': { one: '%s item', other: '%s items' },
   selected: 'geselecteerd',
   About: 'Over',
   Git: 'Git',

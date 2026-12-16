@@ -3,6 +3,29 @@ import { useStore } from '@nanostores/vue';
 import { getErrorMessage } from '../utils/errorHandler';
 import { createLocaleAtom } from '../stores/i18n';
 import { createNotifier } from '../utils/notify';
+import { version } from '../../package.json';
+
+/** Plural forms keyed by Intl.PluralRules category; `other` is required. */
+export type PluralForms = Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
+type Translations = Record<string, any>;
+
+/**
+ * Picks the plural form for `count` using the locale's CLDR rules.
+ * Locale ids like `zhCN` are normalised to `zh-CN`; unknown locales fall back to `other`.
+ */
+export function selectPluralForm(forms: PluralForms, count: unknown, locale: string): string {
+  const n = Number(count);
+  if (Number.isFinite(n)) {
+    try {
+      const tag = locale.replace(/^([a-z]{2,3})([A-Z]{2})$/, '$1-$2');
+      const form = forms[new Intl.PluralRules(tag).select(n)];
+      if (form != null) return form;
+    } catch {
+      // Invalid locale tag: use `other`
+    }
+  }
+  return forms.other;
+}
 
 // Store locale atoms per instance (keyed by storage instance)
 const localeAtoms = new Map<string, ReturnType<typeof createLocaleAtom>>();
@@ -49,12 +72,14 @@ export function useI18n(
   // Global translations cache key
   const globalTranslationsKey = 'vuefinder_translations';
 
-  // Helper functions to get/set global translations cache
-  const getGlobalTranslations = (locale: string): Record<string, string> | null => {
+  // Helper functions to get/set global translations cache.
+  // The cache is stamped with the package version so an upgrade never serves stale strings.
+  const getGlobalTranslations = (locale: string): Translations | null => {
     try {
       const cached = localStorage.getItem(globalTranslationsKey);
       if (cached) {
         const allTranslations = JSON.parse(cached);
+        if (allTranslations.__version !== version) return null;
         return allTranslations[locale] || null;
       }
     } catch {
@@ -63,10 +88,11 @@ export function useI18n(
     return null;
   };
 
-  const setGlobalTranslations = (locale: string, translations: Record<string, string>) => {
+  const setGlobalTranslations = (locale: string, translations: Translations) => {
     try {
       const cached = localStorage.getItem(globalTranslationsKey);
-      const allTranslations = cached ? JSON.parse(cached) : {};
+      let allTranslations = cached ? JSON.parse(cached) : {};
+      if (allTranslations.__version !== version) allTranslations = { __version: version };
       allTranslations[locale] = translations;
       localStorage.setItem(globalTranslationsKey, JSON.stringify(allTranslations));
     } catch {
@@ -80,7 +106,7 @@ export function useI18n(
 
   // Load initial translations from global cache
   const cachedTranslations = getGlobalTranslations(currentLocale);
-  const translations = ref<Record<string, string>>(cachedTranslations || {});
+  const translations = ref<Translations>(cachedTranslations || {});
 
   // Track if watcher has been initialized (to skip first change notification)
   let watcherInitialized = false;
@@ -156,12 +182,17 @@ export function useI18n(
   const sprintf = (str: string, ...argv: any[]): string =>
     !argv.length ? str : sprintf((str = str.replace('%s', String(argv.shift()))), ...argv);
 
-  // Translation function - maintains same API
+  // Translation function. A value may be a plain string or a PluralForms object,
+  // in which case the first parameter is the count that selects the form.
   function t(key: string, ...params: any[]): string {
+    let value: unknown = key;
     if (translations.value && Object.prototype.hasOwnProperty.call(translations.value, key)) {
-      return sprintf(translations.value[key] || key, ...params);
+      value = translations.value[key] || key;
     }
-    return sprintf(key, ...params);
+    if (value && typeof value === 'object') {
+      value = selectPluralForm(value as PluralForms, params[0], String(reactiveLocale.value));
+    }
+    return sprintf(String(value ?? key), ...params);
   }
 
   // Expose locale as computed that reads from atom

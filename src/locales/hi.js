@@ -60,7 +60,7 @@ export default {
   "I'm sure delete it, This action cannot be undone.":
     'मैं पुष्टि करता हूं कि मैं इसे हटाना चाहता हूं। इस क्रिया को पूर्वस्थित नहीं किया जा सकता है।',
   'Search results for': 'के लिए खोज परिणाम',
-  '%s item(s) selected.': '%s आइटम(आइटम) चयनित।',
+  '%s item(s) selected.': { other: '%s आइटम चयनित।' },
   '%s is renamed.': '%s का नाम बदला गया है।',
   'This is a readonly storage.': 'यह एक केवल पठनीय संग्रह है।',
   '%s is created.': '%s बनाया गया है।',
@@ -127,7 +127,7 @@ export default {
   'Tree View': 'ट्री दृश्य',
   'Show Thumbnails': 'थंबनेल दिखाएं',
   'Full Screen': 'पूर्ण स्क्रीन',
-  items: 'आइटम',
+  '%s items': { other: '%s आइटम' },
   selected: 'चयनित',
   About: 'के बारे में',
   Git: 'Git',

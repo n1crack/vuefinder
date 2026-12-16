@@ -130,7 +130,7 @@ export default {
   'Tree View': 'ツリー表示',
   'Show Thumbnails': 'サムネイルを表示',
   'Full Screen': 'フルスクリーン',
-  items: 'アイテム',
+  '%s items': { other: '%s アイテム' },
   selected: '選択済み',
   About: 'について',
   Git: 'Git',

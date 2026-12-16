@@ -61,7 +61,7 @@ export default {
   "I'm sure delete it, This action cannot be undone.":
     'تایید می‌کنم که می‌خواهم این را حذف کنم. این تغییرات قابل بازگشت نیست!',
   'Search results for': 'نتیجه جستجو برای',
-  '%s item(s) selected.': '%s آیتم(های) انتخاب شده',
+  '%s item(s) selected.': { other: '%s آیتم انتخاب شد.' },
   '%s is renamed.': 'تغییر نام برای %s صورت گرفت.',
   'This is a readonly storage.': 'این فضا فقط قابل خواندن است!',
   '%s is created.': '%s ساخته شد!',
@@ -128,7 +128,7 @@ export default {
   'Tree View': 'نمایش درختی',
   'Show Thumbnails': 'نمایش تصاویر کوچک',
   'Full Screen': 'تمام صفحه',
-  items: 'آیتم',
+  '%s items': { other: '%s آیتم' },
   selected: 'انتخاب شد',
   About: 'درباره',
   Git: 'Git',

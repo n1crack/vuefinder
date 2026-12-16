@@ -124,7 +124,7 @@ export default {
   'Tree View': '树形视图',
   'Show Thumbnails': '显示缩略图',
   'Full Screen': '全屏',
-  items: '个项目',
+  '%s items': { other: '%s 个项目' },
   selected: '已选择',
   About: '关于',
   Git: 'Git',

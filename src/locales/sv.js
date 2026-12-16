@@ -61,7 +61,7 @@ export default {
   "I'm sure delete it, This action cannot be undone.":
     'Jag bekräftar att jag vill radera detta. Denna åtgärd kan inte ångras.',
   'Search results for': 'Sökresultat för',
-  '%s item(s) selected.': '%s objekt valda.',
+  '%s item(s) selected.': { one: '%s objekt valt.', other: '%s objekt valda.' },
   '%s is renamed.': '%s har fått ett nytt namn.',
   'This is a readonly storage.': 'Detta är en skrivskyddad lagring.',
   '%s is created.': '%s har skapats.',
@@ -128,7 +128,7 @@ export default {
   'Tree View': 'Trädvy',
   'Show Thumbnails': 'Visa miniatyrer',
   'Full Screen': 'Helskärm',
-  items: 'objekt',
+  '%s items': { other: '%s objekt' },
   selected: 'valda',
   About: 'Om',
   Git: 'Git',

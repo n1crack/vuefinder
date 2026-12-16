@@ -62,7 +62,12 @@ export default {
   "I'm sure delete it, This action cannot be undone.":
     'Potwierdzam, że chcę to usunąć. Tej operacji nie można cofnąć.',
   'Search results for': 'Wyniki wyszukiwania dla',
-  '%s item(s) selected.': 'Wybrano %s elementów.',
+  '%s item(s) selected.': {
+    one: 'Wybrano %s element.',
+    few: 'Wybrano %s elementy.',
+    many: 'Wybrano %s elementów.',
+    other: 'Wybrano %s elementu.',
+  },
   '%s is renamed.': '%s zostało przemianowane.',
   'This is a readonly storage.': 'To jest pamięć tylko do odczytu.',
   '%s is created.': '%s zostało utworzone.',
@@ -129,7 +134,7 @@ export default {
   'Tree View': 'Widok drzewa',
   'Show Thumbnails': 'Pokaż miniatury',
   'Full Screen': 'Pełny ekran',
-  items: 'elementy',
+  '%s items': { one: '%s element', few: '%s elementy', many: '%s elementów', other: '%s elementu' },
   selected: 'wybrano',
   About: 'O programie',
   Git: 'Git',

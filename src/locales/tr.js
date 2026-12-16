@@ -154,7 +154,7 @@ export default {
   'Tree View': 'Ağaç Görünümü',
   'Show Thumbnails': 'Küçük Resimleri Göster',
   'Full Screen': 'Tam Ekran',
-  items: 'öğe',
+  '%s items': { other: '%s öğe' },
   selected: 'seçildi',
   About: 'Hakkında',
   Git: 'Git',
