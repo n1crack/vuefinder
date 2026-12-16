@@ -64,7 +64,7 @@ export default {
   "I'm sure delete it, This action cannot be undone.":
     'Confirmo que quero excluir isto. Esta ação não pode ser desfeita.',
   'Search results for': 'Resultados da pesquisa para',
-  '%s item(s) selected.': '%s item(s) selecionado(s).',
+  '%s item(s) selected.': { one: '%s item selecionado.', other: '%s itens selecionados.' },
   '%s is renamed.': '%s foi renomeado.',
   'This is a readonly storage.': 'Este é um armazenamento somente leitura.',
   '%s is created.': '%s foi criado.',
@@ -131,7 +131,7 @@ export default {
   'Tree View': 'Visualização em árvore',
   'Show Thumbnails': 'Mostrar miniaturas',
   'Full Screen': 'Tela cheia',
-  items: 'itens',
+  '%s items': { one: '%s item', other: '%s itens' },
   selected: 'selecionado',
   About: 'Sobre',
   Git: 'Git',

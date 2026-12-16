@@ -124,7 +124,7 @@ export default {
   'Tree View': '樹狀檢視',
   'Show Thumbnails': '顯示縮圖',
   'Full Screen': '全螢幕',
-  items: '個項目',
+  '%s items': { other: '%s 個項目' },
   selected: '已選擇',
   About: '關於',
   Git: 'Git',

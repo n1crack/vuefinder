@@ -63,7 +63,12 @@ export default {
   "I'm sure delete it, This action cannot be undone.":
     'Я подтверждаю, что хочу удалить это. Это действия нельзя отменить.',
   'Search results for': 'Результаты поиска по',
-  '%s item(s) selected.': '%s выбраны.',
+  '%s item(s) selected.': {
+    one: 'Выбран %s элемент.',
+    few: 'Выбрано %s элемента.',
+    many: 'Выбрано %s элементов.',
+    other: 'Выбрано %s элемента.',
+  },
   '%s is renamed.': '%s переименован.',
   'This is a readonly storage.': 'Данное хранилище только для чтения.',
   '%s is created.': '%s создан.',
@@ -131,7 +136,7 @@ export default {
   'Tree View': 'Дерево',
   'Show Thumbnails': 'Показать миниатюры',
   'Full Screen': 'Полный экран',
-  items: 'элементов',
+  '%s items': { one: '%s элемент', few: '%s элемента', many: '%s элементов', other: '%s элемента' },
   selected: 'выбрано',
 
   Git: 'Git',

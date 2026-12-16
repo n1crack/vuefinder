@@ -60,7 +60,11 @@ export default {
   "I'm sure delete it, This action cannot be undone.":
     'אני מאשר שאני רוצה למחוק את זה. לא ניתן לבטל פעולה זו.',
   'Search results for': 'תוצאות חיפוש עבור',
-  '%s item(s) selected.': '%s פריט(ים) נבחרו.',
+  '%s item(s) selected.': {
+    one: '%s פריט נבחר.',
+    two: '%s פריטים נבחרו.',
+    other: '%s פריטים נבחרו.',
+  },
   '%s is renamed.': 'השם של %s השתנה.',
   'This is a readonly storage.': 'זהו אחסון לקריאה בלבד.',
   '%s is created.': '%s נוצר',
@@ -126,7 +130,7 @@ export default {
   'Tree View': 'תצוגת עץ',
   'Show Thumbnails': 'הצג תמונות ממוזערות',
   'Full Screen': 'מסך מלא',
-  items: 'פריטים',
+  '%s items': { one: '%s פריט', two: '%s פריטים', other: '%s פריטים' },
   selected: 'נבחרו',
   About: 'אודות',
   Git: 'Git',

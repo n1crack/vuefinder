@@ -264,6 +264,25 @@ export default {
 - **Parameterized keys**: `'%s item(s) selected.'`, `'%s is renamed.'` - Use `%s` for parameter substitution
 - **Uppy integration**: `uppy: uppyLocaleEn` - Required for file upload functionality (locale-specific)
 
+### Plural Forms
+
+Keys that take a count (`'%s items'`, `'%s item(s) selected.'`) accept either a plain string or an object of plural forms. VueFinder picks the form with [`Intl.PluralRules`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules) for the active locale, so each language can use its own categories (`zero`, `one`, `two`, `few`, `many`, `other`). `other` is required and is used whenever a category is missing:
+
+```js
+export default {
+  '%s items': { one: '%s item', other: '%s items' }, // status bar: "1 item", "2 items"
+};
+
+// Russian needs three forms
+export default {
+  '%s items': { one: '%s элемент', few: '%s элемента', many: '%s элементов', other: '%s элемента' },
+};
+```
+
+::: tip Upgrading from 4.9 or earlier
+The status bar used to render the count next to a separate `items` key. It now uses `'%s items'`, so rename an `items` override in a custom language pack to `'%s items'`.
+:::
+
 To see all available translation keys, check the default English locale file at `vuefinder/dist/locales/en.js`.
 
 ## Advanced Features
@@ -273,7 +292,7 @@ To see all available translation keys, check the default English locale file at 
 VueFinder automatically caches the locale and translations globally using nanostores:
 
 - **Locale Cache**: Stored in `localStorage` as `vuefinder_locale` (JSON format via `persistentAtom`)
-- **Translations Cache**: Stored in `localStorage` as `vuefinder_translations` (JSON object with locale keys)
+- **Translations Cache**: Stored in `localStorage` as `vuefinder_translations` (JSON object with locale keys, stamped with the VueFinder version so an upgrade discards stale entries)
 - **Shared Across Instances**: All VueFinder instances share the same locale atom, ensuring consistent state
 - **Automatic Sync**: Using `createLocaleAtom('vuefinder_locale', 'en')` in your components automatically syncs with VueFinder's internal state
 

@@ -1,6 +1,6 @@
 {
   "name": "vuefinder",
-  "version": "4.9.1",
+  "version": "4.10.0",
   "description": "A sleek, developer-friendly file manager for Vue — organize, preview, and manage files with ease.",
   "type": "module",
   "engines": {

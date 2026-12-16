@@ -60,7 +60,7 @@ const selectedItemsList = computed(() => selectedItems.value || []);
         <span class="vuefinder__status-bar__storage-caret" aria-hidden="true"></span>
       </div>
       <div class="vuefinder__status-bar__info space-x-2">
-        <span v-if="selectedCountNum === 0">{{ sortedFilesList.length }} {{ t('items') }}</span>
+        <span v-if="selectedCountNum === 0">{{ t('%s items', sortedFilesList.length) }}</span>
         <span v-else>
           {{ selectedCountNum }} {{ t('selected') }}
           <span v-if="totalSelectedSize" class="vuefinder__status-bar__size">

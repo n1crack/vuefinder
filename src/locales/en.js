@@ -110,7 +110,7 @@ export default {
   "I'm sure delete it, This action cannot be undone.":
     'I confirm I want to delete this. This action cannot be undone.',
   'Search results for': 'Search results for',
-  '%s item(s) selected.': '%s item(s) selected.',
+  '%s item(s) selected.': { one: '%s item selected.', other: '%s items selected.' },
   '%s is renamed.': '%s is renamed.',
   'This is a readonly storage.': 'This is a readonly storage.',
   '%s is created.': '%s is created.',
@@ -181,7 +181,7 @@ export default {
   'Tree View': 'Tree View',
   'Show Thumbnails': 'Show Thumbnails',
   'Full Screen': 'Full Screen',
-  items: 'items',
+  '%s items': { one: '%s item', other: '%s items' },
   selected: 'selected',
   About: 'About',
   Git: 'Git',
